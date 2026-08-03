@@ -28,18 +28,23 @@ npm run check:boundaries   # enforce engine purity + storage confinement
 
 `npm run check:boundaries` (also run in CI) fails the build if either rule is broken.
 
-## Deploy (GitHub Pages, via the learn.pathak.uk hub)
+## Deploy (GitHub Pages, via the learn.shashwat.de hub)
 
-Served at **`learn.pathak.uk/german/`** through the same pattern as `vim`/`tmux`:
+Served at **`learn.shashwat.de/german/`** through the same pattern as `vim`/`tmux`:
 the repo is named **`german`** (no per-repo custom domain), so its project site is
-published at the account umbrella **`pathak.uk/german/`** (and `shptk.github.io/german/`),
-matching `base: '/german/'`. The **Cloudflare Worker** at `learn.pathak.uk` channels
+published at the account umbrella **`shashwat.de/german/`** (and `shptk.github.io/german/`),
+matching `base: '/german/'`. The **Cloudflare Worker** at `learn.shashwat.de` channels
 `/german` to that origin (path-preserved).
 
 1. Repo on `main`; **Settings → Pages → Source: GitHub Actions** (no custom domain).
 2. `.github/workflows/deploy.yml` builds and uploads `dist/` directly.
-3. Add `/german` to the Cloudflare Worker (channel `learn.pathak.uk/german/*` →
-   `pathak.uk/german/*`), mirroring the existing `vim`/`tmux` routes.
+3. Add `/german` to the Cloudflare Worker (channel `learn.shashwat.de/german/*` →
+   `shashwat.de/german/*`), mirroring the existing `vim`/`tmux` routes.
+
+> **Step 3 has never been done.** Unlike `vim` and `tmux`, this app's route was
+> never added to the old `learn.pathak.uk` Worker, so it has never been reachable
+> at its hub URL. Adding `/german/` to the new `learn.shashwat.de` Worker is part
+> of the apex migration — do not assume the route exists because the other two do.
 
 > Local `npm run dev`/`preview` serve at `http://localhost:<port>/german/`.
 
@@ -51,7 +56,7 @@ opt-in Google Drive sync (progress in the user's own hidden `appDataFolder`, no 
 
 1. In Google Cloud Console, create an **OAuth 2.0 Client ID** (type: Web app) with the
    `https://www.googleapis.com/auth/drive.appdata` scope and **Authorized JavaScript origins**
-   `https://learn.pathak.uk` (+ `http://localhost:5173` for dev).
+   `https://learn.shashwat.de` (+ `http://localhost:5173` for dev).
 2. Build with the env vars set:
    ```
    VITE_DRIVE_SYNC=on

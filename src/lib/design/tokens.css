@@ -3,7 +3,7 @@
  * Clean & minimal, mobile-first. Light + dark via a token swap (no component changes).
  * Rule: components reference these vars; no hard-coded hex/px in component styles.
  *
- * Palette aligns with the shared pathak.uk learning family (see vim-game THEME.md):
+ * Palette aligns with the shared shashwat.de learning family (see vim-game THEME.md):
  * learn-hub GREEN accent, shared mono stack for labels. App keeps its own calm
  * language-app character (no terminal motif) and its own light/dark toggle.
  */

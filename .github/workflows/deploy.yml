@@ -29,8 +29,8 @@ jobs:
       - run: npm test
       - run: npm run build
       # Repo is named `german`, so the project site serves at <umbrella>/german/
-      # (e.g. pathak.uk/german/), matching base:'/german/'. The Cloudflare Worker
-      # at learn.pathak.uk channels /german -> this origin (like vim/tmux).
+      # (i.e. shashwat.de/german/), matching base:'/german/'. The Cloudflare Worker
+      # at learn.shashwat.de channels /german -> this origin (like vim/tmux).
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

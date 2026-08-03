@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
 export default defineConfig({
-  // Repo `german` → project site serves at <umbrella>/german/ (e.g. pathak.uk/german/);
-  // the Cloudflare Worker at learn.pathak.uk channels /german to it (path-preserved).
+  // Repo `german` → project site serves at <umbrella>/german/ (i.e. shashwat.de/german/);
+  // the Cloudflare Worker at learn.shashwat.de channels /german to it (path-preserved).
   // base must match the /german/ public path so assets/SW/manifest URLs resolve.
   base: '/german/',
 

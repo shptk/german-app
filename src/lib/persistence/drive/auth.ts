@@ -6,8 +6,11 @@
  * app works fully signed-out; signing in only adds cross-device sync.
  *
  * SETUP: the client id below is PUBLIC (safe to commit). Its OAuth "Authorized
- * JavaScript origins" must include this app's origins — add https://learn.pathak.uk
- * and https://pathak.uk (and http://localhost:5173 for dev).
+ * JavaScript origins" must include this app's origins — add https://learn.shashwat.de
+ * and https://shashwat.de (and http://localhost:5173 for dev). The old
+ * https://learn.pathak.uk / https://pathak.uk origins should be removed; that is a
+ * Google Cloud Console change, not a code change, and sign-in stays broken on the
+ * new domain until it's done.
  */
 
 const CLIENT_ID: string = '154320784701-fh1mvscaqdvttp1a0kk091uisa5m83eb.apps.googleusercontent.com';
