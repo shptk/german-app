@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { useRegisterSW } from 'virtual:pwa-register/svelte';
 
   // registerType:'prompt' — we register the SW here and surface an opt-in update,
@@ -15,8 +16,8 @@
   // The "ready offline" notice is informational — auto-dismiss it so it never lingers.
   $effect(() => {
     if (!$offlineReady) return;
-    const t = setTimeout(() => offlineReady.set(false), 5000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => offlineReady.set(false), 5000);
+    return () => clearTimeout(timer);
   });
 </script>
 
@@ -30,9 +31,9 @@
       {/if}
     </span>
     {#if $needRefresh}
-      <button class="action" onclick={() => updateServiceWorker(true)}>Update</button>
+      <button class="action" onclick={() => updateServiceWorker(true)}>{t('update.update', 'Update')}</button>
     {/if}
-    <button class="dismiss" onclick={close} aria-label="Dismiss">✕</button>
+    <button class="dismiss" onclick={close} aria-label={t('update.dismiss', 'Dismiss')}>✕</button>
   </div>
 {/if}
 

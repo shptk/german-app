@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { app, moduleStats, nextRecommendedLessonId } from '$lib/stores/store.svelte';
   import { navigate } from '$lib/router/router.svelte';
 
@@ -16,11 +17,11 @@
 </script>
 
 <header>
-  <h1>Map</h1>
-  <p>All of A1, always unlocked. The journey ends at the mock exam 🏁</p>
+  <h1>{t('map.map', 'Map')}</h1>
+  <p>{t('map.allOfAAlways', 'All of A1, always unlocked. The journey ends at the mock exam 🏁')}</p>
 </header>
 
-<ol class="path" aria-label="A1 modules">
+<ol class="path" aria-label={t('map.aModules', 'A1 modules')}>
   {#each order as id, i (id)}
     {@const m = app.content?.modules.get(id)}
     {@const st = moduleStats(id)}
@@ -44,7 +45,7 @@
   <li>
     <button class="node finish" class:ready={complete} onclick={() => navigate('/exam')}>
       <span class="dot">🏁</span>
-      <span class="name">Start Deutsch 1 — mock exam</span>
+      <span class="name">{t('map.startDeutschMockExam', 'Start Deutsch 1 — mock exam')}</span>
       <span class="meta">{complete ? 'ready' : 'preview'}</span>
     </button>
   </li>

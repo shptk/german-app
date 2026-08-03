@@ -1,16 +1,18 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { route, segment } from '$lib/router/router.svelte';
 
+  // Labels are getters so they re-resolve when the interface language changes.
   const tabs = [
-    { id: 'today', href: '#/today', label: 'Today', icon: '◎' },
-    { id: 'map', href: '#/map', label: 'Map', icon: '⛳' },
-    { id: 'you', href: '#/you', label: 'You', icon: '☻' },
+    { id: 'today', href: '#/today', label: () => t('nav.today', 'Today'), icon: '◎' },
+    { id: 'map', href: '#/map', label: () => t('nav.map', 'Map'), icon: '⛳' },
+    { id: 'you', href: '#/you', label: () => t('nav.you', 'You'), icon: '☻' },
   ];
 
   const active = $derived(segment(route.path));
 </script>
 
-<nav class="tabbar" aria-label="Primary">
+<nav class="tabbar" aria-label={t('nav.primary', 'Primary')}>
   {#each tabs as tab (tab.id)}
     <a
       class="tab"
@@ -19,7 +21,7 @@
       aria-current={active === tab.id ? 'page' : undefined}
     >
       <span class="icon" aria-hidden="true">{tab.icon}</span>
-      <span class="label">{tab.label}</span>
+      <span class="label">{tab.label()}</span>
     </a>
   {/each}
 </nav>

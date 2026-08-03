@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { untrack } from 'svelte';
   import type { ContentDb, Exercise } from '$engine/index';
   import type { ExamFile } from '$content/index';
@@ -56,20 +57,20 @@
     <ExerciseHost exercise={graded[i].exercise} {db} onComplete={onItem} />
   {/key}
 {:else if phase === 'speaking'}
-  <header><h1>Sprechen</h1><p class="muted">{sprechen?.instructions ?? 'Speak each one aloud, then tick it. This part is a self-check — it is not scored.'}</p></header>
+  <header><h1>{t('examRunner.sprechen', 'Sprechen')}</h1><p class="muted">{sprechen?.instructions ?? 'Speak each one aloud, then tick it. This part is a self-check — it is not scored.'}</p></header>
   <ol class="tasks">
-    {#each sprechen?.speakingTasks ?? [] as t, idx (idx)}
+    {#each sprechen?.speakingTasks ?? [] as task, idx (idx)}
       <li class="task">
-        <p class="cue">{t.cue}</p>
-        <p class="lang-de model">{t.modelDe}</p>
+        <p class="cue">{task.cue}</p>
+        <p class="lang-de model">{task.modelDe}</p>
         <div class="row">
-          <button class="ghost" onclick={() => speak(t.modelDe, { voiceURI: app.state?.settings.ttsVoiceURI })}>▶ Hear model</button>
-          <label class="tick"><input type="checkbox" bind:checked={spokenDone[idx]} /> I said it</label>
+          <button class="ghost" onclick={() => speak(task.modelDe, { voiceURI: app.state?.settings.ttsVoiceURI })}>{t('examRunner.hearModel', '▶ Hear model')}</button>
+          <label class="tick"><input type="checkbox" bind:checked={spokenDone[idx]} /> {t('examRunner.iSaidIt', 'I said it')}</label>
         </div>
       </li>
     {/each}
   </ol>
-  <button class="primary" onclick={() => (phase = 'results')}>See results</button>
+  <button class="primary" onclick={() => (phase = 'results')}>{t('examRunner.seeResults', 'See results')}</button>
 {:else}
   <header><h1>{passed ? '🎉 Bestanden!' : 'Mock complete'}</h1></header>
   <section class="card">
@@ -85,7 +86,7 @@
       This mock score covers Hören, Lesen and Schreiben only. The real Start Deutsch 1 also includes a
       human-graded speaking score, so treat this as practice, not a pass prediction.
     </p>
-    <button class="primary" onclick={onExit}>Done</button>
+    <button class="primary" onclick={onExit}>{t('examRunner.done', 'Done')}</button>
   </section>
 {/if}
 

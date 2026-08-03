@@ -1,13 +1,14 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   // 404 fallback route.
 </script>
 
 <header>
-  <h1>Not found</h1>
-  <p>That page doesn't exist.</p>
+  <h1>{t('notFound.notFound', 'Not found')}</h1>
+  <p>{t('notFound.thatPageDoesnT', 'That page doesn\'t exist.')}</p>
 </header>
 
-<a class="back" href="#/today">Go to Today</a>
+<a class="back" href="#/today">{t('notFound.goToToday', 'Go to Today')}</a>
 
 <style>
   .back {

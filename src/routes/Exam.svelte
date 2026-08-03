@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { app, nextRecommendedLessonId } from '$lib/stores/store.svelte';
   import { navigate } from '$lib/router/router.svelte';
   import { hasGermanVoice } from '$lib/audio/tts';
@@ -13,15 +14,15 @@
 </script>
 
 {#if !exam}
-  <header><h1>Mock exam</h1></header>
-  <section class="card"><p class="muted">The mock exam isn't available yet.</p><button class="primary" onclick={() => navigate('/map')}>Back</button></section>
+  <header><h1>{t('exam.mockExam', 'Mock exam')}</h1></header>
+  <section class="card"><p class="muted">{t('exam.theMockExamIsn', 'The mock exam isn\'t available yet.')}</p><button class="primary" onclick={() => navigate('/map')}>{t('exam.back', 'Back')}</button></section>
 {:else if started}
   <ExamRunner {exam} db={app.content!.db} onExit={() => navigate('/map')} />
 {:else}
   <header><h1>{exam.title}</h1></header>
   <section class="card">
     {#if !complete}
-      <p class="banner">Practice run — finish the course to take it as your real readiness check.</p>
+      <p class="banner">{t('exam.practiceRunFinishThe', 'Practice run — finish the course to take it as your real readiness check.')}</p>
     {/if}
     <ul class="sections">
       {#each exam.sections as s (s.id)}
@@ -29,12 +30,12 @@
       {/each}
     </ul>
     {#if !voice}
-      <p class="warn">No German voice on this device — the Hören (listening) section can't play audio here.</p>
+      <p class="warn">{t('exam.noGermanVoiceOn', 'No German voice on this device — the Hören (listening) section can\'t play audio here.')}</p>
     {/if}
     <p class="caveat">Pass mark {exam.passPct}/100 across Hören · Lesen · Schreiben. Speaking is an ungraded self-check.</p>
     <div class="row">
-      <button class="primary" onclick={() => (started = true)}>Start exam</button>
-      <button class="ghost" onclick={() => navigate('/map')}>Back</button>
+      <button class="primary" onclick={() => (started = true)}>{t('exam.startExam', 'Start exam')}</button>
+      <button class="ghost" onclick={() => navigate('/map')}>{t('exam.back2', 'Back')}</button>
     </div>
   </section>
 {/if}

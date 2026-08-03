@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import type { Dictation, Response, Verdict } from '$engine/index';
   import UmlautBar from '$lib/components/ui/UmlautBar.svelte';
   import { app } from '$lib/stores/store.svelte';
@@ -24,11 +25,11 @@
 
 {#if voice}
   <div class="players">
-    <button class="play" type="button" onclick={() => play(0.9)}>▶ Play</button>
-    <button class="slow" type="button" onclick={() => play(0.6)}>🐢 Slower</button>
+    <button class="play" type="button" onclick={() => play(0.9)}>{t('dictation.play', '▶ Play')}</button>
+    <button class="slow" type="button" onclick={() => play(0.6)}>{t('dictation.slower', '🐢 Slower')}</button>
   </div>
 {:else}
-  <p class="fallback">No German voice here — read it, then type it:</p>
+  <p class="fallback">{t('dictation.noGermanVoiceHere', 'No German voice here — read it, then type it:')}</p>
   <p class="lang-de read">{exercise.audioText}</p>
 {/if}
 
@@ -42,7 +43,7 @@
   autocomplete="off"
   autocapitalize="sentences"
   spellcheck="false"
-  placeholder="Type what you hear…"
+  placeholder={t('dictation.typeWhatYouHear', 'Type what you hear…')}
 />
 {#if !locked}<UmlautBar onInsert={(c) => set(value + c)} />{/if}
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { onMount } from 'svelte';
   import { app } from '$lib/stores/store.svelte';
   import { buildLessonSession, type SessionItem } from '$lib/session/session';
@@ -29,8 +30,8 @@
 {#if done}
   <div class="complete">
     <p class="emoji" aria-hidden="true">🎉</p>
-    <h1>Lesson complete</h1>
-    <button class="primary" onclick={back}>Back</button>
+    <h1>{t('lesson.lessonComplete', 'Lesson complete')}</h1>
+    <button class="primary" onclick={back}>{t('lesson.back', 'Back')}</button>
   </div>
 {:else if items.length}
   <SessionRunner {items} db={app.content!.db} onDone={() => (done = true)} />

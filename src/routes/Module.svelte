@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { app, lessonStatus } from '$lib/stores/store.svelte';
   import { navigate, pathParam } from '$lib/router/router.svelte';
 
@@ -8,7 +9,7 @@
 
 {#if mod}
   <header>
-    <button class="back" onclick={() => navigate('/map')}>← Map</button>
+    <button class="back" onclick={() => navigate('/map')}>{t('module.map', '← Map')}</button>
     <h1>{mod.title}</h1>
   </header>
 
@@ -25,7 +26,7 @@
     {/each}
   </ol>
 {:else}
-  <p>Module not found.</p>
+  <p>{t('module.moduleNotFound', 'Module not found.')}</p>
 {/if}
 
 <style>

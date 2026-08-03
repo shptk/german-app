@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { onMount } from 'svelte';
   import { app, getTodayQueue } from '$lib/stores/store.svelte';
   import { buildSession, type SessionItem } from '$lib/session/session';
@@ -18,9 +19,9 @@
 {#if done}
   <div class="complete">
     <p class="emoji" aria-hidden="true">🎉</p>
-    <h1>Session complete</h1>
-    <p>Nice work — your progress is saved.</p>
-    <button class="primary" onclick={() => navigate('/today')}>Back to Today</button>
+    <h1>{t('session.sessionComplete', 'Session complete')}</h1>
+    <p>{t('session.niceWorkYourProgress', 'Nice work — your progress is saved.')}</p>
+    <button class="primary" onclick={() => navigate('/today')}>{t('session.backToToday', 'Back to Today')}</button>
   </div>
 {:else if items.length}
   <SessionRunner {items} db={app.content!.db} onDone={() => (done = true)} />

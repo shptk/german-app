@@ -16,6 +16,17 @@
   </head>
   <body>
     <div id="app"></div>
+    <script>
+      // Set the interface language before paint so <html lang> and data-lang are
+      // right from the start. A cookie (not localStorage) because the choice is
+      // shared across the *.shashwat.de surfaces, which are separate origins.
+      (function () {
+        var m = document.cookie.match(/(?:^|;\s*)lang=(en|de)(?:;|$)/);
+        var locale = m ? m[1] : 'en';
+        document.documentElement.lang = locale === 'de' ? 'de-DE' : 'en';
+        document.documentElement.dataset.lang = locale;
+      })();
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

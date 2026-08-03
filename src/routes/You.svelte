@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import type { PresetId } from '$engine/index';
   import {
     app,
@@ -79,112 +80,112 @@
 </script>
 
 <header>
-  <h1>You</h1>
+  <h1>{t('you.you', 'You')}</h1>
   <p>Your progress is saved on this device{cloudEmail ? ' and synced to Google Drive' : ''}.</p>
 </header>
 
 <dl class="rows">
-  <div class="row"><dt>Streak</dt><dd>🔥 {streak}</dd></div>
-  <div class="row"><dt>Lessons done</dt><dd>{lessonsDone}</dd></div>
-  <div class="row"><dt>Words seen</dt><dd>{vocabSeen}</dd></div>
+  <div class="row"><dt>{t('you.streak', 'Streak')}</dt><dd>🔥 {streak}</dd></div>
+  <div class="row"><dt>{t('you.lessonsDone', 'Lessons done')}</dt><dd>{lessonsDone}</dd></div>
+  <div class="row"><dt>{t('you.wordsSeen', 'Words seen')}</dt><dd>{vocabSeen}</dd></div>
 </dl>
 
 {#if app.state?.plan}
   <section class="card">
-    <p class="eyebrow">Plan</p>
+    <p class="eyebrow">{t('you.plan', 'Plan')}</p>
     <p class="muted">A1 date: {app.state.plan.targetDayKey} · ~{app.state.plan.dailyTimeBudgetMin} min/day</p>
     <div class="actions">
-      {#if paused}<button class="btn" onclick={resumePlan}>Resume</button>
-      {:else}<button class="btn ghost" onclick={pausePlan}>Pause (sick day)</button>{/if}
+      {#if paused}<button class="btn" onclick={resumePlan}>{t('you.resume', 'Resume')}</button>
+      {:else}<button class="btn ghost" onclick={pausePlan}>{t('you.pauseSickDay', 'Pause (sick day)')}</button>{/if}
     </div>
 
-    <p class="eyebrow sub">Change intensity</p>
+    <p class="eyebrow sub">{t('you.changeIntensity', 'Change intensity')}</p>
     <div class="actions">
       {#each ['relaxed', 'steady', 'intense'] as const as id (id)}
         <button class="btn ghost sm" onclick={() => setPlan({ kind: 'preset', presetId: id as PresetId })}>{id}</button>
       {/each}
     </div>
 
-    <p class="eyebrow sub">Or set a finish date</p>
+    <p class="eyebrow sub">{t('you.orSetAFinish', 'Or set a finish date')}</p>
     <div class="custom">
       <input type="date" bind:value={dateInput} min={todayKey()} />
-      <button class="btn ghost sm" disabled={!dateInput} onclick={tryReschedule}>Apply</button>
+      <button class="btn ghost sm" disabled={!dateInput} onclick={tryReschedule}>{t('you.apply', 'Apply')}</button>
     </div>
     {#if warn}
       <p class="warn">
         {warn.message}
         {#if warn.suggested}Earliest comfortable: <strong>{warn.suggested}</strong>
-          <button class="link" onclick={() => applyDate(warn!.suggested!)}>use it</button>{/if}
-        <button class="link" onclick={() => applyDate(dateInput)}>set anyway</button>
+          <button class="link" onclick={() => applyDate(warn!.suggested!)}>{t('you.useIt', 'use it')}</button>{/if}
+        <button class="link" onclick={() => applyDate(dateInput)}>{t('you.setAnyway', 'set anyway')}</button>
       </p>
     {/if}
   </section>
 {/if}
 
 <section class="card">
-  <p class="eyebrow">Appearance</p>
+  <p class="eyebrow">{t('you.appearance', 'Appearance')}</p>
   <label class="field">
     Theme
     <select value={theme} onchange={onTheme}>
-      <option value="system">System</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
+      <option value="system">{t('you.system', 'System')}</option>
+      <option value="light">{t('you.light', 'Light')}</option>
+      <option value="dark">{t('you.dark', 'Dark')}</option>
     </select>
   </label>
 </section>
 
 <section class="card">
-  <p class="eyebrow">Audio</p>
+  <p class="eyebrow">{t('you.audio', 'Audio')}</p>
   <label class="field">Speed: {rate.toFixed(2)}×
     <input type="range" min="0.6" max="1.1" step="0.05" value={rate} oninput={onRate} />
   </label>
   {#if voices.length}
-    <label class="field">German voice
+    <label class="field">{t('you.germanVoice', 'German voice')}
       <select value={voiceURI} onchange={onVoice}>
-        <option value="">Default</option>
+        <option value="">{t('you.default', 'Default')}</option>
         {#each voices as v (v.voiceURI)}<option value={v.voiceURI}>{v.name}</option>{/each}
       </select>
     </label>
-    <button class="btn ghost sm" onclick={() => speak('Guten Tag! Wie geht es dir?', { rate, voiceURI: voiceURI || null })}>Test voice</button>
-  {:else}<p class="muted">No German voice found on this device.</p>{/if}
+    <button class="btn ghost sm" onclick={() => speak('Guten Tag! Wie geht es dir?', { rate, voiceURI: voiceURI || null })}>{t('you.testVoice', 'Test voice')}</button>
+  {:else}<p class="muted">{t('you.noGermanVoiceFound', 'No German voice found on this device.')}</p>{/if}
 </section>
 
 {#if canCloud}
   <section class="card">
-    <p class="eyebrow">Sync</p>
+    <p class="eyebrow">{t('you.sync', 'Sync')}</p>
     {#if cloudEmail}
       <p class="muted">Signed in as {cloudEmail} · {SYNC_LABEL[syncStatus.kind] ?? syncStatus.kind}</p>
       <div class="actions">
-        <button class="btn" onclick={syncNow}>Sync now</button>
-        <button class="btn ghost" onclick={disconnectCloud}>Sign out</button>
+        <button class="btn" onclick={syncNow}>{t('you.syncNow', 'Sync now')}</button>
+        <button class="btn ghost" onclick={disconnectCloud}>{t('you.signOut', 'Sign out')}</button>
       </div>
     {:else}
-      <p class="muted">Sign in to sync your progress across devices, stored in a single file in your own Google Drive (the app only ever touches that one file).</p>
-      <div class="actions"><button class="btn" onclick={connectCloud}>Sign in with Google</button></div>
+      <p class="muted">{t('you.signInToSync', 'Sign in to sync your progress across devices, stored in a single file in your own Google Drive (the app only ever touches that one file).')}</p>
+      <div class="actions"><button class="btn" onclick={connectCloud}>{t('you.signInWithGoogle', 'Sign in with Google')}</button></div>
     {/if}
   </section>
 {/if}
 
 <section class="card">
-  <p class="eyebrow">Backup</p>
-  <p class="muted">Save your progress or restore it manually.</p>
+  <p class="eyebrow">{t('you.backup', 'Backup')}</p>
+  <p class="muted">{t('you.saveYourProgressOr', 'Save your progress or restore it manually.')}</p>
   <div class="actions">
-    <button class="btn" onclick={doExport}>Export</button>
-    <label class="btn ghost">Import<input type="file" accept="application/json" onchange={onImport} hidden /></label>
+    <button class="btn" onclick={doExport}>{t('you.export', 'Export')}</button>
+    <label class="btn ghost">{t('you.import', 'Import')}<input type="file" accept="application/json" onchange={onImport} hidden /></label>
   </div>
   {#if message}<p class="msg" role="status" aria-live="polite">{message}</p>{/if}
 </section>
 
 <section class="card danger">
-  <p class="eyebrow">Reset</p>
+  <p class="eyebrow">{t('you.reset', 'Reset')}</p>
   {#if resetStep === 0}
-    <p class="muted">Erase all your progress and start over.</p>
-    <button class="btn warn-btn" onclick={() => (resetStep = 1)}>Reset all progress</button>
+    <p class="muted">{t('you.eraseAllYourProgress', 'Erase all your progress and start over.')}</p>
+    <button class="btn warn-btn" onclick={() => (resetStep = 1)}>{t('you.resetAllProgress', 'Reset all progress')}</button>
   {:else}
     <p class="muted">This erases all your progress on this device{cloudEmail ? ' and your synced Google Drive copy' : ''} and cannot be undone.</p>
     <div class="actions">
-      <button class="btn warn-btn" onclick={doReset}>Delete everything</button>
-      <button class="btn ghost" onclick={() => (resetStep = 0)}>Cancel</button>
+      <button class="btn warn-btn" onclick={doReset}>{t('you.deleteEverything', 'Delete everything')}</button>
+      <button class="btn ghost" onclick={() => (resetStep = 0)}>{t('you.cancel', 'Cancel')}</button>
     </div>
   {/if}
 </section>

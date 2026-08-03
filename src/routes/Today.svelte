@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { daysBetween, type PaceStatusKind, type PresetId } from '$engine/index';
   import {
     app,
@@ -24,10 +25,23 @@
   let dismissedWelcome = $state(false);
   const showWelcome = $derived(planned && !dismissedWelcome && needsCatchup());
 
-  const PRESETS: { id: PresetId; label: string; blurb: string }[] = [
-    { id: 'relaxed', label: 'Relaxed', blurb: 'Gentle — about 10 min/day' },
-    { id: 'steady', label: 'Steady', blurb: 'Balanced — about 20 min/day' },
-    { id: 'intense', label: 'Intense', blurb: 'Fast — about 35 min/day' },
+  // Labels are getters so they re-resolve when the interface language changes.
+  const PRESETS: { id: PresetId; label: () => string; blurb: () => string }[] = [
+    {
+      id: 'relaxed',
+      label: () => t('today.paceRelaxed', 'Relaxed'),
+      blurb: () => t('today.paceRelaxedBlurb', 'Gentle — about 10 min/day'),
+    },
+    {
+      id: 'steady',
+      label: () => t('today.paceSteady', 'Steady'),
+      blurb: () => t('today.paceSteadyBlurb', 'Balanced — about 20 min/day'),
+    },
+    {
+      id: 'intense',
+      label: () => t('today.paceIntense', 'Intense'),
+      blurb: () => t('today.paceIntenseBlurb', 'Fast — about 35 min/day'),
+    },
   ];
   const PACE_LABEL: Record<PaceStatusKind, string> = {
     ahead: 'Ahead',
@@ -72,19 +86,19 @@
 {/if}
 
 <header>
-  <p class="greeting">Guten Tag 👋</p>
-  <h1>Today</h1>
+  <p class="greeting">{t('today.gutenTag', 'Guten Tag 👋')}</p>
+  <h1>{t('today.today', 'Today')}</h1>
 </header>
 
 {#if !planned}
   <section class="card">
-    <p class="eyebrow">Choose your pace</p>
-    <p class="muted">Pick an intensity, or a finish date — we'll build a daily plan and an A1 date. Change it anytime.</p>
+    <p class="eyebrow">{t('today.chooseYourPace', 'Choose your pace')}</p>
+    <p class="muted">{t('today.pickAnIntensityOr', 'Pick an intensity, or a finish date — we\'ll build a daily plan and an A1 date. Change it anytime.')}</p>
     <div class="presets">
       {#each PRESETS as p (p.id)}
         <button class="preset" disabled={busy} onclick={() => choosePreset(p.id)}>
-          <span class="preset-label">{p.label}</span>
-          <span class="preset-blurb">{p.blurb}</span>
+          <span class="preset-label">{p.label()}</span>
+          <span class="preset-blurb">{p.blurb()}</span>
         </button>
       {/each}
     </div>
@@ -93,28 +107,28 @@
         Or pick a finish date
         <input type="date" bind:value={dateInput} min={todayKey()} />
       </label>
-      <button class="set" disabled={!dateInput || busy} onclick={tryCustom}>Set date</button>
+      <button class="set" disabled={!dateInput || busy} onclick={tryCustom}>{t('today.setDate', 'Set date')}</button>
     </div>
     {#if warn}
       <p class="warn">
         {warn.message}
         {#if warn.suggested}
           Earliest comfortable date is <strong>{warn.suggested}</strong>.
-          <button class="link" onclick={() => commitDate(warn!.suggested!)}>Use it</button>
+          <button class="link" onclick={() => commitDate(warn!.suggested!)}>{t('today.useIt', 'Use it')}</button>
         {/if}
-        <button class="link" onclick={() => commitDate(dateInput)}>Set anyway</button>
+        <button class="link" onclick={() => commitDate(dateInput)}>{t('today.setAnyway', 'Set anyway')}</button>
       </p>
     {/if}
   </section>
 {:else}
   <section class="card countdown">
-    <p class="eyebrow">Your A1 date</p>
+    <p class="eyebrow">{t('today.yourADate', 'Your A1 date')}</p>
     <p class="big">{target} · {daysLeft} days left</p>
     {#if pace}<span class="pill {pace.kind}">● {PACE_LABEL[pace.kind]}</span>{/if}
   </section>
 
   <section class="card cta">
-    <p class="eyebrow">Today's session</p>
+    <p class="eyebrow">{t('today.todaySSession', 'Today\'s session')}</p>
     {#if queue}
       <p class="counts">🆕 {queue.newLessons.length} lessons · 🔁 {queue.reviews.length} reviews · ~{Math.round(queue.estMin)} min</p>
     {/if}

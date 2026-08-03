@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import type { ContentDb, Exercise, Grade, Response, Verdict } from '$engine/index';
   import { checkExercise, deriveGrade } from '$engine/index';
   import { speak } from '$lib/audio/tts';
@@ -121,8 +122,8 @@
     {/if}
     {#if isListening}
       <div class="listen">
-        <button class="play" type="button" onclick={() => playAudio(0.9)}>▶ Play</button>
-        <button class="play slow" type="button" onclick={() => playAudio(0.6)}>🐢 Slower</button>
+        <button class="play" type="button" onclick={() => playAudio(0.9)}>{t('exercise.play', '▶ Play')}</button>
+        <button class="play slow" type="button" onclick={() => playAudio(0.6)}>{t('exercise.slower', '🐢 Slower')}</button>
       </div>
     {/if}
   </div>
@@ -148,9 +149,9 @@
   {#if verdict}
     <div class="feedback" class:correct={verdict.correct} class:wrong={!verdict.correct} role="status" aria-live="polite">
       {#if verdict.correct}
-        <span>Richtig! ✓</span>
+        <span>{t('exercise.richtig', 'Richtig! ✓')}</span>
       {:else}
-        <span>Not quite.</span>
+        <span>{t('exercise.notQuite', 'Not quite.')}</span>
         {#if reveal()}<span class="rev lang-de">{reveal()}</span><SpeakChip text={reveal() ?? ''} size="sm" />{/if}
       {/if}
     </div>
@@ -158,9 +159,9 @@
 
   <div class="bar">
     {#if !locked}
-      <button class="primary" disabled={!ready()} onclick={check}>Check</button>
+      <button class="primary" disabled={!ready()} onclick={check}>{t('exercise.check', 'Check')}</button>
     {:else}
-      {#if canRetry}<button class="ghost" onclick={tryAgain}>Try again</button>{/if}
+      {#if canRetry}<button class="ghost" onclick={tryAgain}>{t('exercise.tryAgain', 'Try again')}</button>{/if}
       <button class="primary" class:good={verdict?.correct} onclick={cont}>
         {verdict?.correct ? 'Continue' : 'Got it'}
       </button>

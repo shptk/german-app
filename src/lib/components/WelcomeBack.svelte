@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { app, getCatchup, setCustomDate } from '$lib/stores/store.svelte';
   import { daysBetween } from '$engine/index';
   import { navigate } from '$lib/router/router.svelte';
@@ -26,26 +27,26 @@
 </script>
 
 <section class="card">
-  <h2>Willkommen zurück! 👋</h2>
+  <h2>{t('welcome.willkommenZurCk', 'Willkommen zurück! 👋')}</h2>
   <p class="muted">You were away {awayDays} {awayDays === 1 ? 'day' : 'days'} — your streak is safe and nothing was lost.</p>
 
   {#if decision && decision.kind !== 'none'}
-    <p class="lead">We'll resurface what you missed first, then:</p>
+    <p class="lead">{t('welcome.weLlResurfaceWhat', 'We\'ll resurface what you missed first, then:')}</p>
     <label class="opt" class:sel={choice === 'keep'}>
       <input type="radio" bind:group={choice} value="keep" />
-      <span><strong>Keep your date</strong> — days get a bit busier (~{decision.projectedDailyMin} min).</span>
+      <span><strong>{t('welcome.keepYourDate', 'Keep your date')}</strong> — days get a bit busier (~{decision.projectedDailyMin} min).</span>
     </label>
     {#if decision.newTargetDayKey}
       <label class="opt" class:sel={choice === 'push'}>
         <input type="radio" bind:group={choice} value="push" />
-        <span><strong>Move my date to {decision.newTargetDayKey}</strong> — stay relaxed.</span>
+        <span><strong>Move my date to {decision.newTargetDayKey}</strong> {t('welcome.stayRelaxed', '— stay relaxed.')}</span>
       </label>
     {/if}
   {/if}
 
   <div class="actions">
-    <button class="primary" disabled={busy} onclick={start}>Start catch-up</button>
-    <button class="ghost" onclick={onDismiss}>Maybe later</button>
+    <button class="primary" disabled={busy} onclick={start}>{t('welcome.startCatchUp', 'Start catch-up')}</button>
+    <button class="ghost" onclick={onDismiss}>{t('welcome.maybeLater', 'Maybe later')}</button>
   </div>
 </section>
 

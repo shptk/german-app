@@ -1,8 +1,9 @@
 <script lang="ts">
   import { route, segment } from '$lib/router/router.svelte';
   import { app } from '$lib/stores/store.svelte';
+  import { t, applyLocaleToDocument } from '$lib/i18n/index.svelte';
   import Tabbar from '$lib/components/ui/Tabbar.svelte';
-  import ThemeToggle from '$lib/components/ui/ThemeToggle.svelte';
+  import TopControls from '$lib/components/ui/TopControls.svelte';
   import UpdateToast from '$lib/components/ui/UpdateToast.svelte';
   import Today from './routes/Today.svelte';
   import MapView from './routes/Map.svelte';
@@ -38,23 +39,28 @@
   // The bottom bar hides during focused play (the Check bar owns the thumb zone).
   const showTabbar = $derived(!['session', 'lesson', 'exam'].includes(segment(route.path)));
 
+  // Keep <html lang> in step with the interface language.
+  $effect(() => {
+    applyLocaleToDocument();
+  });
+
   // Apply the chosen theme to <html> (system => follow OS via the media query).
   $effect(() => {
-    const t = app.state?.settings.theme ?? 'system';
+    const theme = app.state?.settings.theme ?? 'system';
     const el = document.documentElement;
-    if (t === 'system') delete el.dataset.theme;
-    else el.dataset.theme = t;
+    if (theme === 'system') delete el.dataset.theme;
+    else el.dataset.theme = theme;
   });
 </script>
 
 {#if app.loading}
   <div class="boot" role="status" aria-live="polite">
     <div class="spinner" aria-hidden="true"></div>
-    <p>Loading…</p>
+    <p>{t('app.loading', 'Loading…')}</p>
   </div>
 {:else if app.error}
   <div class="boot">
-    <h1>Something went wrong</h1>
+    <h1>{t('app.error', 'Something went wrong')}</h1>
     <p>{app.error}</p>
   </div>
 {:else}
@@ -66,7 +72,7 @@
     </main>
     {#if showTabbar}<Tabbar />{/if}
   </div>
-  {#if showTabbar}<ThemeToggle />{/if}
+  {#if showTabbar}<TopControls />{/if}
   <UpdateToast />
 {/if}
 

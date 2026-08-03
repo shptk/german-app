@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   let { onInsert }: { onInsert: (ch: string) => void } = $props();
   const chars = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
 </script>
 
-<div class="umlauts" role="group" aria-label="German special characters">
+<div class="umlauts" role="group" aria-label={t('umlaut.germanSpecialCharacters', 'German special characters')}>
   {#each chars as c (c)}
     <button type="button" onclick={() => onInsert(c)}>{c}</button>
   {/each}

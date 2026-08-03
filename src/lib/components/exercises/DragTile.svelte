@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '$lib/i18n/index.svelte';
   import { untrack } from 'svelte';
   import type { DragTile, Response, Verdict } from '$engine/index';
 
@@ -49,7 +50,7 @@
 {#if exercise.translationEn}<p class="gloss">{exercise.translationEn}</p>{/if}
 
 <div class="line" class:ok={locked && verdict?.correct} class:bad={locked && verdict && !verdict.correct}>
-  {#if line.length === 0}<span class="ph">Tap words to build the sentence</span>{/if}
+  {#if line.length === 0}<span class="ph">{t('dragTile.tapWordsToBuild', 'Tap words to build the sentence')}</span>{/if}
   {#each line as tile (tile.id)}
     <button type="button" class="tile lang-de" disabled={locked} onclick={() => unplace(tile)}>{tile.t}</button>
   {/each}

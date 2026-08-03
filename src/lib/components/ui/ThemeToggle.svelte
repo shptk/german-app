@@ -1,5 +1,6 @@
 <script lang="ts">
   import { app, updateSettings } from '$lib/stores/store.svelte';
+  import { t } from '$lib/i18n/index.svelte';
 
   // Track the OS preference so a 'system' setting resolves to the right glyph and
   // live-updates if the user flips their OS theme while on 'system'.
@@ -21,37 +22,25 @@
   function toggle() {
     void updateSettings({ theme: isDark ? 'light' : 'dark' });
   }
+
+  const label = $derived(
+    isDark
+      ? t('theme.switchToLight', 'Switch to light theme')
+      : t('theme.switchToDark', 'Switch to dark theme'),
+  );
 </script>
 
-<div class="anchor">
-  <button
-    class="theme-toggle"
-    type="button"
-    onclick={toggle}
-    aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-    title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-  >
-    <span class="icon" aria-hidden="true">{isDark ? '☀' : '☾'}</span>
-  </button>
-</div>
+<button
+  class="theme-toggle"
+  type="button"
+  onclick={toggle}
+  aria-label={label}
+  title={label}
+>
+  <span class="icon" aria-hidden="true">{isDark ? '☀' : '☾'}</span>
+</button>
 
 <style>
-  /* Pin to the right edge of the centered content column (mirrors the tabbar's
-     max-width + margin-inline:auto trick) so it lines up with content on wide screens. */
-  .anchor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    max-width: var(--content-max);
-    margin-inline: auto;
-    padding: calc(var(--safe-t) + var(--s-3)) var(--s-4) 0;
-    display: flex;
-    justify-content: flex-end;
-    pointer-events: none;
-  }
-
   .theme-toggle {
     pointer-events: auto;
     display: inline-flex;
