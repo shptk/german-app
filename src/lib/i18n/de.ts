@@ -10,249 +10,249 @@ export const de: Record<string, string> = {
 
   // ---------- app ----------
   // Loading…
-  'app.loading': '',
+  'app.loading': 'Wird geladen …',
   // Something went wrong
-  'app.error': '',
+  'app.error': 'Etwas ist schiefgelaufen',
 
   // ---------- examRunner ----------
   // Sprechen
-  'examRunner.sprechen': '',
+  'examRunner.sprechen': 'Sprechen',
   // ▶ Hear model
-  'examRunner.hearModel': '',
+  'examRunner.hearModel': '▶ Beispiel anhören',
   // I said it
-  'examRunner.iSaidIt': '',
+  'examRunner.iSaidIt': 'Gesagt',
   // See results
-  'examRunner.seeResults': '',
+  'examRunner.seeResults': 'Ergebnisse ansehen',
   // Done
-  'examRunner.done': '',
+  'examRunner.done': 'Fertig',
 
   // ---------- welcome ----------
   // Willkommen zurück! 👋
-  'welcome.willkommenZurCk': '',
+  'welcome.willkommenZurCk': 'Willkommen zurück! 👋',
   // We'll resurface what you missed first, then:
-  'welcome.weLlResurfaceWhat': '',
+  'welcome.weLlResurfaceWhat': 'Wir holen zuerst nach, was du verpasst hast, dann:',
   // Keep your date
-  'welcome.keepYourDate': '',
+  'welcome.keepYourDate': 'Datum beibehalten',
   // — stay relaxed.
-  'welcome.stayRelaxed': '',
+  'welcome.stayRelaxed': '— bleib entspannt.',
   // Start catch-up
-  'welcome.startCatchUp': '',
+  'welcome.startCatchUp': 'Nachholen starten',
   // Maybe later
-  'welcome.maybeLater': '',
+  'welcome.maybeLater': 'Vielleicht später',
 
   // ---------- dictation ----------
   // ▶ Play
-  'dictation.play': '',
+  'dictation.play': '▶ Abspielen',
   // 🐢 Slower
-  'dictation.slower': '',
+  'dictation.slower': '🐢 Langsamer',
   // No German voice here — read it, then type it:
-  'dictation.noGermanVoiceHere': '',
+  'dictation.noGermanVoiceHere': 'Keine deutsche Stimme verfügbar — lies es und tippe es dann ab:',
   // Type what you hear…
-  'dictation.typeWhatYouHear': '',
+  'dictation.typeWhatYouHear': 'Tippe, was du hörst …',
 
   // ---------- dragTile ----------
   // Tap words to build the sentence
-  'dragTile.tapWordsToBuild': '',
+  'dragTile.tapWordsToBuild': 'Tippe die Wörter an, um den Satz zu bauen',
 
   // ---------- exercise ----------
   // ▶ Play
-  'exercise.play': '',
+  'exercise.play': '▶ Abspielen',
   // 🐢 Slower
-  'exercise.slower': '',
+  'exercise.slower': '🐢 Langsamer',
   // Richtig! ✓
-  'exercise.richtig': '',
+  'exercise.richtig': 'Richtig! ✓',
   // Not quite.
-  'exercise.notQuite': '',
+  'exercise.notQuite': 'Nicht ganz.',
   // Check
-  'exercise.check': '',
+  'exercise.check': 'Prüfen',
   // Try again
-  'exercise.tryAgain': '',
+  'exercise.tryAgain': 'Nochmal versuchen',
 
   // ---------- nav ----------
   // Today
-  'nav.today': '',
+  'nav.today': 'Heute',
   // Map
-  'nav.map': '',
+  'nav.map': 'Karte',
   // You
-  'nav.you': '',
+  'nav.you': 'Du',
   // Primary
-  'nav.primary': '',
+  'nav.primary': 'Hauptnavigation',
 
   // ---------- theme ----------
   // Switch to light theme
-  'theme.switchToLight': '',
+  'theme.switchToLight': 'Zum hellen Design wechseln',
   // Switch to dark theme
-  'theme.switchToDark': '',
+  'theme.switchToDark': 'Zum dunklen Design wechseln',
 
   // ---------- umlaut ----------
   // German special characters
-  'umlaut.germanSpecialCharacters': '',
+  'umlaut.germanSpecialCharacters': 'Deutsche Sonderzeichen',
 
   // ---------- update ----------
   // Update
-  'update.update': '',
+  'update.update': 'Aktualisieren',
   // Dismiss
-  'update.dismiss': '',
+  'update.dismiss': 'Ausblenden',
 
   // ---------- exam ----------
   // Mock exam
-  'exam.mockExam': '',
+  'exam.mockExam': 'Probeprüfung',
   // The mock exam isn't available yet.
-  'exam.theMockExamIsn': '',
+  'exam.theMockExamIsn': 'Die Probeprüfung ist noch nicht verfügbar.',
   // Back
-  'exam.back': '',
+  'exam.back': 'Zurück',
   // Practice run — finish the course to take it as your real readiness check.
-  'exam.practiceRunFinishThe': '',
+  'exam.practiceRunFinishThe': 'Übungslauf — schließe den Kurs ab, um sie als echten Wissenscheck zu nutzen.',
   // No German voice on this device — the Hören (listening) section can't play audio here.
-  'exam.noGermanVoiceOn': '',
+  'exam.noGermanVoiceOn': 'Keine deutsche Stimme auf diesem Gerät — der Hörteil kann hier kein Audio abspielen.',
   // Start exam
-  'exam.startExam': '',
+  'exam.startExam': 'Prüfung starten',
   // Back
-  'exam.back2': '',
+  'exam.back2': 'Zurück',
 
   // ---------- lesson ----------
   // Lesson complete
-  'lesson.lessonComplete': '',
+  'lesson.lessonComplete': 'Lektion abgeschlossen',
   // Back
-  'lesson.back': '',
+  'lesson.back': 'Zurück',
 
   // ---------- map ----------
   // Map
-  'map.map': '',
+  'map.map': 'Karte',
   // All of A1, always unlocked. The journey ends at the mock exam 🏁
-  'map.allOfAAlways': '',
+  'map.allOfAAlways': 'Ganz A1, immer freigeschaltet. Am Ende des Wegs wartet die Probeprüfung 🏁',
   // A1 modules
-  'map.aModules': '',
+  'map.aModules': 'A1-Module',
   // Start Deutsch 1 — mock exam
-  'map.startDeutschMockExam': '',
+  'map.startDeutschMockExam': 'Deutsch 1 starten — Probeprüfung',
 
   // ---------- module ----------
   // ← Map
-  'module.map': '',
+  'module.map': '← Karte',
   // Module not found.
-  'module.moduleNotFound': '',
+  'module.moduleNotFound': 'Modul nicht gefunden.',
 
   // ---------- notFound ----------
   // Not found
-  'notFound.notFound': '',
+  'notFound.notFound': 'Nicht gefunden',
   // That page doesn't exist.
-  'notFound.thatPageDoesnT': '',
+  'notFound.thatPageDoesnT': 'Diese Seite gibt es nicht.',
   // Go to Today
-  'notFound.goToToday': '',
+  'notFound.goToToday': 'Zu „Heute“',
 
   // ---------- session ----------
   // Session complete
-  'session.sessionComplete': '',
+  'session.sessionComplete': 'Einheit abgeschlossen',
   // Nice work — your progress is saved.
-  'session.niceWorkYourProgress': '',
+  'session.niceWorkYourProgress': 'Gut gemacht — dein Fortschritt ist gespeichert.',
   // Back to Today
-  'session.backToToday': '',
+  'session.backToToday': 'Zurück zu „Heute“',
 
   // ---------- today ----------
   // Relaxed
-  'today.paceRelaxed': '',
+  'today.paceRelaxed': 'Entspannt',
   // Gentle — about 10 min/day
-  'today.paceRelaxedBlurb': '',
+  'today.paceRelaxedBlurb': 'Locker — etwa 10 Min./Tag',
   // Steady
-  'today.paceSteady': '',
+  'today.paceSteady': 'Stetig',
   // Balanced — about 20 min/day
-  'today.paceSteadyBlurb': '',
+  'today.paceSteadyBlurb': 'Ausgewogen — etwa 20 Min./Tag',
   // Intense
-  'today.paceIntense': '',
+  'today.paceIntense': 'Intensiv',
   // Fast — about 35 min/day
-  'today.paceIntenseBlurb': '',
+  'today.paceIntenseBlurb': 'Schnell — etwa 35 Min./Tag',
   // Guten Tag 👋
-  'today.gutenTag': '',
+  'today.gutenTag': 'Guten Tag 👋',
   // Today
-  'today.today': '',
+  'today.today': 'Heute',
   // Choose your pace
-  'today.chooseYourPace': '',
+  'today.chooseYourPace': 'Wähle dein Tempo',
   // Pick an intensity, or a finish date — we'll build a daily plan and an A1 date. Change it anyt...
-  'today.pickAnIntensityOr': '',
+  'today.pickAnIntensityOr': 'Wähle eine Intensität oder ein Zieldatum — wir erstellen daraus einen Tagesplan und dein A1-Datum. Du kannst es jederzeit ändern.',
   // Set date
-  'today.setDate': '',
+  'today.setDate': 'Datum festlegen',
   // Use it
-  'today.useIt': '',
+  'today.useIt': 'Übernehmen',
   // Set anyway
-  'today.setAnyway': '',
+  'today.setAnyway': 'Trotzdem festlegen',
   // Your A1 date
-  'today.yourADate': '',
+  'today.yourADate': 'Dein A1-Datum',
   // Today's session
-  'today.todaySSession': '',
+  'today.todaySSession': 'Deine heutige Einheit',
 
   // ---------- you ----------
   // You
-  'you.you': '',
+  'you.you': 'Du',
   // Streak
-  'you.streak': '',
+  'you.streak': 'Serie',
   // Lessons done
-  'you.lessonsDone': '',
+  'you.lessonsDone': 'Lektionen geschafft',
   // Words seen
-  'you.wordsSeen': '',
+  'you.wordsSeen': 'Wörter gesehen',
   // Plan
-  'you.plan': '',
+  'you.plan': 'Plan',
   // Resume
-  'you.resume': '',
+  'you.resume': 'Fortsetzen',
   // Pause (sick day)
-  'you.pauseSickDay': '',
+  'you.pauseSickDay': 'Pause (Krankheitstag)',
   // Change intensity
-  'you.changeIntensity': '',
+  'you.changeIntensity': 'Intensität ändern',
   // Or set a finish date
-  'you.orSetAFinish': '',
+  'you.orSetAFinish': 'Oder ein Zieldatum festlegen',
   // Apply
-  'you.apply': '',
+  'you.apply': 'Übernehmen',
   // use it
-  'you.useIt': '',
+  'you.useIt': 'übernehmen',
   // set anyway
-  'you.setAnyway': '',
+  'you.setAnyway': 'trotzdem festlegen',
   // Appearance
-  'you.appearance': '',
+  'you.appearance': 'Darstellung',
   // System
-  'you.system': '',
+  'you.system': 'System',
   // Light
-  'you.light': '',
+  'you.light': 'Hell',
   // Dark
-  'you.dark': '',
+  'you.dark': 'Dunkel',
   // Audio
-  'you.audio': '',
+  'you.audio': 'Audio',
   // German voice
-  'you.germanVoice': '',
+  'you.germanVoice': 'Deutsche Stimme',
   // Default
-  'you.default': '',
+  'you.default': 'Standard',
   // Test voice
-  'you.testVoice': '',
+  'you.testVoice': 'Stimme testen',
   // No German voice found on this device.
-  'you.noGermanVoiceFound': '',
+  'you.noGermanVoiceFound': 'Keine deutsche Stimme auf diesem Gerät gefunden.',
   // Sync
-  'you.sync': '',
+  'you.sync': 'Synchronisierung',
   // Sync now
-  'you.syncNow': '',
+  'you.syncNow': 'Jetzt synchronisieren',
   // Sign out
-  'you.signOut': '',
+  'you.signOut': 'Abmelden',
   // Sign in to sync your progress across devices, stored in a single file in your own Google Driv...
-  'you.signInToSync': '',
+  'you.signInToSync': 'Melde dich an, um deinen Fortschritt geräteübergreifend zu synchronisieren — gespeichert in einer einzigen Datei in deinem eigenen Google Drive (die App greift nur auf diese eine Datei zu).',
   // Sign in with Google
-  'you.signInWithGoogle': '',
+  'you.signInWithGoogle': 'Mit Google anmelden',
   // Backup
-  'you.backup': '',
+  'you.backup': 'Sicherung',
   // Save your progress or restore it manually.
-  'you.saveYourProgressOr': '',
+  'you.saveYourProgressOr': 'Sichere deinen Fortschritt oder stelle ihn manuell wieder her.',
   // Export
-  'you.export': '',
+  'you.export': 'Exportieren',
   // Import
-  'you.import': '',
+  'you.import': 'Importieren',
   // Reset
-  'you.reset': '',
+  'you.reset': 'Zurücksetzen',
   // Erase all your progress and start over.
-  'you.eraseAllYourProgress': '',
+  'you.eraseAllYourProgress': 'Löscht deinen gesamten Fortschritt und startet von vorn.',
   // Reset all progress
-  'you.resetAllProgress': '',
+  'you.resetAllProgress': 'Gesamten Fortschritt zurücksetzen',
   // Delete everything
-  'you.deleteEverything': '',
+  'you.deleteEverything': 'Alles löschen',
   // Cancel
-  'you.cancel': '',
+  'you.cancel': 'Abbrechen',
 
   // ---------- lesson ----------
   // {done} of {total}
-  'lesson.progress': '',
+  'lesson.progress': '{done} von {total}',
 };
